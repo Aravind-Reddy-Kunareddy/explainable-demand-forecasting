@@ -14,7 +14,6 @@ from src.demand_explanation import investigate_demand
 
 st.set_page_config(
     page_title="Explainable Demand Forecasting",
-    page_icon="📊",
     layout="wide"
 )
 
@@ -67,7 +66,7 @@ if "explanation_result" not in st.session_state:
 # APPLICATION TITLE
 # --------------------------------------------------
 
-st.title("📊 Explainable Demand Forecasting Platform")
+st.title("Explainable Demand Forecasting Platform")
 
 st.markdown(
     """
@@ -950,7 +949,7 @@ elif page == "Model Training":
                         best_row = results_df.loc[results_df[wape_col].idxmin()]
                         best_model = best_row[model_col]
                     
-                    st.success(f"🏆 {best_model}")
+                    st.success(f"{best_model}")
 
                     # --------------------------------------------------
                     # MODEL COMPARISON TABLE
