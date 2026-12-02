@@ -1,0 +1,6 @@
+Best model based on validation WAPE: Random Forest
+Model                    Random Forest
+MAE                            0.52428
+RMSE                          0.689948
+WAPE                          2.475416
+Training_Time_Seconds         0.373593

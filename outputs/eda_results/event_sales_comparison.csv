@@ -1,0 +1,3 @@
+has_event,average_daily_sales,number_of_days,event_status
+False,80.95774647887323,213,No Event Recorded
+True,80.0,7,Event Recorded

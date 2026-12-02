@@ -1,0 +1,16 @@
+original_records: 191300
+model_ready_records: 188500
+records_removed_for_missing_features: 2800
+unique_dates: 1885
+training_records: 150800
+validation_records: 37700
+training_start: 2011-02-26
+training_end: 2015-04-13
+validation_start: 2015-04-14
+validation_end: 2016-04-24
+cutoff_date: 2015-04-14
+training_percentage: 80.0
+validation_percentage: 20.0
+grouping_columns: ['product_id', 'store_id']
+features_used: ['day', 'month', 'year', 'day_of_week', 'week_of_year', 'is_weekend', 'lag_7', 'lag_14', 'lag_28', 'rolling_mean_7', 'rolling_std_7', 'rolling_mean_28', 'rolling_std_28']
+target_column: sales_quantity

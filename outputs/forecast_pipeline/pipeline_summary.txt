@@ -1,0 +1,15 @@
+uploaded_records: 880
+cleaned_records: 880
+daily_records: 880
+model_ready_records: 768
+training_records: 612
+validation_records: 156
+training_start: 2025-01-29
+training_end: 2025-06-30
+validation_start: 2025-07-01
+validation_end: 2025-08-08
+cutoff_date: 2025-07-01
+grouping_columns: ['product_id', 'store_id']
+event_column: None
+event_features: []
+features_used: ['day', 'month', 'year', 'day_of_week', 'week_of_year', 'is_weekend', 'lag_7', 'lag_14', 'lag_28', 'rolling_mean_7', 'rolling_std_7', 'rolling_mean_28', 'rolling_std_28']

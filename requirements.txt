@@ -1,0 +1,13 @@
+
+streamlit
+pandas
+numpy
+openpyxl
+scikit-learn
+lightgbm
+shap
+matplotlib
+seaborn
+plotly
+scipy
+joblib
