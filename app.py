@@ -1111,7 +1111,17 @@ elif page == "Demand Forecasting":
                     "Generating future demand forecasts..."
                 ):
 
-                    outputs/demand_forecasting/future_forecast.csv
+                    forecast_output_dir = Path("outputs/demand_forecasting")
+                    forecast_path = forecast_output_dir / "future_forecast.csv"
+                    
+                    forecast_output_dir.mkdir(parents=True, exist_ok=True)
+                    
+                    forecast_df = generate_forecast(
+                        historical_df=historical_df,
+                        forecast_days=forecast_days
+                    )
+                    
+                    forecast_df.to_csv(forecast_path, index=False)
 
                 st.success("Demand forecast generated successfully!")
 
