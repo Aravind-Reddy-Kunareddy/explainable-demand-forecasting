@@ -236,6 +236,22 @@ elif page == "Data Preprocessing":
 
             if current_signature != st.session_state.dataset_signature:
 
+                st.session_state.training_result = None
+
+                comparison_path = Path(
+                    "outputs/model_training/model_comparison.csv"
+                )
+                
+                best_model_path = Path(
+                    "outputs/model_training/best_model.txt"
+                )
+                
+                if comparison_path.exists():
+                    comparison_path.unlink()
+                
+                if best_model_path.exists():
+                    best_model_path.unlink()
+
                 st.session_state.dataset_signature = current_signature
             
                 st.session_state.column_mapping = None
@@ -927,10 +943,9 @@ elif page == "Model Training":
                         100 if wape_values.max() <= 1 else 1
                     )
 
-                    results_df["Forecast Accuracy (%)"] = (
+                    results_df["Derived Forecast Score (%)"] = (
                         100 - wape_values * wape_multiplier
-                    ).clip(lower=0, upper=100)
-
+                    )
                     # --------------------------------------------------
                     # BEST MODEL
                     # --------------------------------------------------
@@ -1048,190 +1063,6 @@ elif page == "Model Training":
             "train and evaluate the forecasting models."
         )
 
-
-
-
-
-# --------------------------------------------------
-# DEMAND FORECASTING PAGE
-# --------------------------------------------------
-
-elif page == "Demand Forecasting":
-
-    st.title("Demand Forecasting")
-
-    st.write(
-        "Generate future demand predictions "
-        "using the selected best-performing model."
-    )
-
-    forecast_days = st.slider(
-        "Select Forecast Horizon (Days)",
-        min_value=7,
-        max_value=90,
-        value=30,
-        step=1
-    )
-
-    forecast_output_dir = Path("outputs/demand_forecasting")
-
-    forecast_path = (
-        forecast_output_dir / "future_forecast.csv"
-    )
-
-    if st.button("Generate Demand Forecast"):
-
-        try:
-
-            from src.forecast_generator import generate_forecast
-
-            historical_path = Path(
-                "outputs/forecast_pipeline/daily_sales.csv"
-            )
-
-            if not historical_path.exists():
-
-                st.error(
-                    "Historical sales data not found. "
-                    "Please complete Data Processing first."
-                )
-
-            else:
-
-                historical_df = pd.read_csv(historical_path)
-
-                with st.spinner(
-                    "Generating future demand forecasts..."
-                ):
-
-                    forecast_df = generate_forecast(
-                        historical_df=historical_df,
-                        forecast_days=forecast_days
-                    )
-
-                    # SAVE FORECAST FOR EXPLAINABILITY
-
-                    forecast_output_dir.mkdir(
-                        parents=True,
-                        exist_ok=True
-                    )
-
-                    forecast_df.to_csv(
-                        forecast_path,
-                        index=False
-                    )
-
-                st.success(
-                    "Demand forecast generated and saved successfully!"
-                )
-
-                st.subheader("Forecast Results")
-
-                st.dataframe(
-                    forecast_df,
-                    use_container_width=True,
-                    hide_index=True
-                )
-
-                # PRODUCT-WISE FORECAST
-
-                st.subheader("Individual Product Demand Forecast")
-
-                chart_data = forecast_df.copy()
-
-                if "product_id" in chart_data.columns:
-
-                    products = sorted(
-                        chart_data["product_id"]
-                        .dropna()
-                        .unique()
-                        .tolist(),
-                        key=str
-                    )
-
-                    if products:
-
-                        selected_product = st.selectbox(
-                            "Select Product",
-                            products,
-                            key="forecast_product"
-                        )
-
-                        chart_data = chart_data[
-                            chart_data["product_id"].astype(str)
-                            == str(selected_product)
-                        ]
-
-                if "store_id" in chart_data.columns:
-
-                    stores = sorted(
-                        chart_data["store_id"]
-                        .dropna()
-                        .unique()
-                        .tolist(),
-                        key=str
-                    )
-
-                    if stores:
-
-                        selected_store = st.selectbox(
-                            "Select Store",
-                            stores,
-                            key="forecast_store"
-                        )
-
-                        chart_data = chart_data[
-                            chart_data["store_id"].astype(str)
-                            == str(selected_store)
-                        ]
-
-                chart_data["date"] = pd.to_datetime(
-                    chart_data["date"]
-                )
-
-                chart_data = chart_data.sort_values("date")
-
-                st.line_chart(
-                    chart_data.set_index("date")["predicted_sales"]
-                )
-
-                st.caption(
-                    "Daily predicted sales for the selected product and store."
-                )
-
-                # DOWNLOAD FORECAST
-
-                csv_data = forecast_df.to_csv(index=False)
-
-                st.download_button(
-                    label="Download Forecast CSV",
-                    data=csv_data,
-                    file_name="future_demand_forecast.csv",
-                    mime="text/csv"
-                )
-
-                st.info(
-                    f"Forecast generated for the next {forecast_days} days."
-                )
-
-                st.success(
-                    f"Forecast saved at: {forecast_path}"
-                )
-
-        except Exception as error:
-
-            st.error(
-                f"Forecast generation failed: {error}"
-            )
-
-    # SHOW EXISTING FORECAST WHEN RETURNING TO PAGE
-
-    # elif forecast_path.exists():
-
-    #     st.info(
-    #         "A previously generated forecast is available. "
-    #         "Generate a new forecast to update it."
-    #     )
 
 
 # --------------------------------------------------
