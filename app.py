@@ -980,8 +980,8 @@ elif page == "Model Training":
                         "WAPE (%)": (
                             results_df[wape_col] * wape_multiplier
                         ),
-                        "Forecast Accuracy (%)": results_df[
-                            "Forecast Accuracy (%)"
+                        "Derived Forecast Score (%)": results_df[
+                            "Derived Forecast Score (%)"
                         ]
                     })
 
@@ -1011,9 +1011,9 @@ elif page == "Model Training":
                     col1, col2 = st.columns(2)
 
                     with col1:
-                        st.markdown("**Forecast Accuracy (%)**")
+                        st.markdown("**Derived Forecast Score (%)**")
                         st.bar_chart(
-                            chart_df[["Forecast Accuracy (%)"]]
+                            chart_df[["Derived Forecast Score (%)"]]
                         )
 
                     with col2:
