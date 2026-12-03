@@ -98,7 +98,7 @@ def train_and_evaluate():
     results.append({
         "Model": "Seasonal Naive",
         **seasonal_metrics,
-        "Training_Time_Seconds": elapsed
+        "Training_Time_Seconds": np.nan
     })
 
     predictions["seasonal_naive"] = seasonal_predictions
